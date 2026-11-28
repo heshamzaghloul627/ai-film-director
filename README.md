@@ -24,13 +24,13 @@ The repository root is the skill folder (`SKILL.md` at the top level).
 **Claude Code — for all your projects**
 
 ```bash
-git clone <this-repo-url> ~/.claude/skills/ai-film-director
+git clone https://github.com/heshamzaghloul627/ai-film-director.git ~/.claude/skills/ai-film-director
 ```
 
 **Claude Code — for one project**
 
 ```bash
-git clone <this-repo-url> .claude/skills/ai-film-director
+git clone https://github.com/heshamzaghloul627/ai-film-director.git .claude/skills/ai-film-director
 ```
 
 On Windows use `%USERPROFILE%\.claude\skills\ai-film-director`.
