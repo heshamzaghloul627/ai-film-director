@@ -88,6 +88,7 @@ independent sections. Read the index, read the one section, stop.
 | Video motion prompts from existing images | F | `assets/video-prompt-template.md`, `references/prompt-lexicon.md`, `references/ai-video-tool-adapters.md` |
 | Recurring characters/locations across shots | G | `references/continuity-bible.md` |
 | Sound design, music, dialogue, voice-over | H | `assets/sound-plan-template.md`, `references/sound-and-dialogue.md`, `references/winning-patterns.md` §4–5 |
+| Generate the score / music cues with Suno (or "Suno MCP") | H | `references/suno-scoring.md` (after the music brief exists in the sound plan) |
 | "I have clips — how do I cut them together?" | I | `assets/edit-timeline-template.md`, `references/editing-and-assembly.md`, `references/winning-patterns.md` §3 |
 | "It failed / looks like a slideshow / face changed" | J | `references/failure-modes.md` — for a single named symptom read only its symptom-to-code index and that one code, then stop |
 | "…and give me a fixed prompt" | J→F | add `assets/video-prompt-template.md` and the matching tool adapter |
@@ -262,7 +263,7 @@ Deliverables live in the user's project under `production/` (create if missing).
 | 4 Blocking & shot list | `production/shot-plan.md`: blocking, coverage, risk, runtime and ASL per act checked, longest shot on the pivot, screen direction consistent | 6, 7 | `references/blocking-and-staging.md`, `assets/shot-plan-template.md` |
 | 5 Keyframes & prompts | `production/prompts.md`: keyframe pack, adapter choice, motion prompts (S1–S4), dialogue lines + voice + lip-sync plan; start `production/log.md` from `assets/production-log-template.md` | 8, 9, 10 | keyframe/video templates, adapters |
 | 6 Generation supervision | Per take: SELECT / REGENERATE (failure code + prompt fix) / REDESIGN; extract frames from clips with ffmpeg to review | 13 | `assets/qc-checklist.md`, `references/failure-modes.md` |
-| 7 Sound & edit | `production/sound-plan.md`, `production/edit-timeline.md`, music prompts; measure a rough cut with `scripts/analyze_film.py` | 11, 12 | sound/edit templates, `references/winning-patterns.md` §3–4 |
+| 7 Sound & edit | `production/sound-plan.md`, `production/edit-timeline.md`, `production/music-prompts.md` (Suno cues + share budget); measure a rough cut with `scripts/analyze_film.py` | 11, 12 | sound/edit templates, `references/suno-scoring.md`, `references/winning-patterns.md` §3–4 |
 | 8 Jury review (L) | Score all pillars 1–10, prioritised fixes, red-flag check, eligibility check; repeat until every pillar ≥ 8 | — | `references/competition-rubric.md` |
 
 ## Pipeline
@@ -484,6 +485,11 @@ strategy deliberately — withheld score or continuous bed (`references/winning-
 and mark the silences. For dialogue, respect the one-speaker-per-clip rule, label speakers
 unambiguously, and convert what cannot be generated into voice-over, off-screen line, or
 reaction-only. Template: `assets/sound-plan-template.md`. Depth: `references/sound-and-dialogue.md`.
+
+When the score is generated with Suno (via the Suno MCP or by hand), brief each cue first, then
+follow `references/suno-scoring.md`. Gate rights and tool share first. Generate one theme master
+and derive variations from it. Map the brief to style / section tags / exclude. Conform on bar
+lines. Log every take for the AI disclosure.
 
 ### 12. Edit and assembly plan
 

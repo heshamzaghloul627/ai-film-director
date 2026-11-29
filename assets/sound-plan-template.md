@@ -123,6 +123,10 @@ NOT:      never intelligible in any language; never lands on a cut; never change
           chair scrape; never resolves when he leaves
 ```
 
+When a cue will be generated with Suno, keep the block as it is. Then turn it into style box,
+section tags and Exclude Styles with [Suno scoring](../references/suno-scoring.md) §2. The
+`NOT:` line becomes the Exclude field, and the structure becomes the section tags.
+
 Two habits behind those blocks. Name the function before the instrumentation, because a function
 survives a change of composer and "solo cello" does not. And fill `NOT:` every time — most bad cues
 fail by doing too much, and the exclusion is the only line that stops them.

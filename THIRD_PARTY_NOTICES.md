@@ -13,7 +13,19 @@
   `director_styles/README.md` updated for the new skill name; evals, CI workflows, changelog and
   contributing guide not included.
 
-### License text
+## claude-ai-music-skills (suno-engineer)
+
+- Source: <https://github.com/bitwize-music-studio/claude-ai-music-skills>
+- License: CC0-1.0 (public domain dedication; no attribution required — credited as a courtesy)
+- Used in this repository: Suno prompt-craft rules (style-box formula, exclude field, section
+  tags, slider and extend guidance, character limits) adapted into `references/suno-scoring.md`.
+
+## Tools referenced (not included)
+
+- AceDataCloud SunoMCP (MIT), <https://github.com/AceDataCloud/SunoMCP> — the MCP server that
+  `references/suno-scoring.md` §3 maps tool names to. Not vendored.
+
+## cinematic-director 2.1.0 — license text
 ```text
 MIT License
 

@@ -70,6 +70,19 @@ shots, contact sheets, loudness curve, burned-in subtitle strips.
 python scripts/analyze_film.py "https://www.youtube.com/watch?v=..." out/ --subs
 ```
 
+**Suno MCP (score generation).** `references/suno-scoring.md` drives the open-source
+[AceDataCloud SunoMCP](https://github.com/AceDataCloud/SunoMCP) (MIT). It handles instrumental
+mode, extend, cover, stems, WAV and the timing map. To add it to your film project:
+
+```bash
+claude mcp add --transport http --scope project suno https://suno.mcp.acedata.cloud/mcp
+claude mcp login suno   # or /mcp → suno → authenticate
+```
+
+Generation is billed to an AceDataCloud account. Check that its terms give you commercial rights
+to the output, or regenerate the final cues in your own paid Suno account. Without the MCP, the
+same prompts work pasted into suno.com.
+
 ## Structure
 
 ```text
@@ -80,7 +93,8 @@ references/
   lily-analysis.md            benchmark: dialogue drama
   competition-rubric.md       jury pillars, known rule sets, red flags
   cinematic-language.md  blocking-and-staging.md  lighting-and-color.md  continuity-bible.md
-  editing-and-assembly.md  sound-and-dialogue.md  genre-playbooks.md  product-and-macro.md
+  editing-and-assembly.md  sound-and-dialogue.md  suno-scoring.md  genre-playbooks.md
+  product-and-macro.md
   production-workflow.md  prompt-lexicon.md  failure-modes.md
   ai-video-tool-adapters.md  image-model-adapters.md
   director_styles/            20 optional director lenses + comparisons
@@ -92,6 +106,7 @@ scripts/analyze_film.py       reference-film measurement
 ## Credits and license
 
 MIT — see `LICENSE`. The craft layer incorporates **cinematic-director** by wangzhang-wu
-(<https://github.com/wuwangzhang1216/DirectorSKILL>, MIT); see `THIRD_PARTY_NOTICES.md`.
+(<https://github.com/wuwangzhang1216/DirectorSKILL>, MIT), and Suno prompt craft adapted from
+bitwize-music-studio/claude-ai-music-skills (CC0-1.0). See `THIRD_PARTY_NOTICES.md`.
 The benchmark films belong to their creators and are not distributed here; the analyses describe
 them for study.
