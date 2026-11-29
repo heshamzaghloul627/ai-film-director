@@ -72,6 +72,12 @@ If the target tool takes a Chinese prompt, write one Chinese identity string and
 | Anything that changes during the story | wet hair, muddy sleeve, the cut on his lip, the parcel | Progressive state belongs in the state-change ledger; a string that must never change cannot carry a value that must |
 | A second character | …standing beside her husband | One string, one person. Blocking and relationships are the shot plan's job |
 
+The camera row applies to **every pasted invariant**, not just identity strings: the world or style clause, the
+location lock and the light invariant. "Photographed through a macro lens" in a world-style clause sits in every
+prompt. It pulls wide and medium shots tight, so the heads grow and the top of the frame gets cropped, whatever
+the shot's own lens slot says. State scale in a lens-free way ("photographed at miniature scale"), and leave lens
+and size to the shot.
+
 Good — 46, 41 and 37 words:
 
 ```text
