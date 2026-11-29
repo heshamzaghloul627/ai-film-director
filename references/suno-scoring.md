@@ -11,7 +11,7 @@ competition Phase 7). It assumes a sound plan already exists.
 Suno-specific craft rules here are adapted from the public-domain (CC0-1.0)
 [bitwize-music-studio/claude-ai-music-skills](https://github.com/bitwize-music-studio/claude-ai-music-skills)
 `suno-engineer` skill. They are cross-checked against community guides. Suno changes fast, so
-re-check slider names, limits and model IDs against the live UI or the `suno_list_models` tool
+re-check slider names, limits and model IDs against the live UI or the MCP tool schemas
 before a session.
 
 ## 0. Gate first — rights, share, disclosure
@@ -21,7 +21,7 @@ Check this before any generation. A cue you cannot legally submit is worse than 
 1. **Rights.**
    - Generate on a paid plan whose terms grant you commercial ownership of the output. On Suno's
      own site that means Pro or Premier. Free-plan songs are non-commercial.
-   - If you generate through a third-party API reseller (the AceDataCloud MCP below is one), read
+   - If you ever generate through a third-party API reseller (for example AceDataCloud; not used here), read
      its terms for output ownership and keep a copy in `production/legal/`.
    - When in doubt, regenerate the final cues in your own paid suno.com account and log both.
 2. **Tool share.**
@@ -120,7 +120,7 @@ Suno has three text inputs. Each line of the brief goes to exactly one of them.
 
 | Setting | Film-score default | Why |
 |---|---|---|
-| Model | Newest flagship (check `suno_list_models`); a "wild" variant only for exploration passes | Finals on the stable model; cover a wild keeper back onto it |
+| Model | Newest flagship (check the live UI or `audio-create` schema); a "wild" variant only for exploration passes | Finals on the stable model; cover a wild keeper back onto it |
 | Variety / prompt rewrite | **Off** | Anything above Off rewrites your engineered style box |
 | Style Influence | 80–100 (classical / orchestral 90–100) | Keeps the instrumentation you asked for |
 | Weirdness | 20–35 | Higher drifts genre; raise only for a deliberately strange cue |
@@ -130,26 +130,33 @@ Change one slider at a time between takes, and log it.
 
 ## 3. Generate — with the Suno MCP
 
-The project's `.mcp.json` registers the AceDataCloud Suno MCP
-(`https://suno.mcp.acedata.cloud/mcp`, MIT,
-[source](https://github.com/AceDataCloud/SunoMCP)).
-
-- **Authorise once:** run `/mcp` in Claude Code → `suno` → authenticate, or
-  `claude mcp login suno`.
-- **Billing:** generation is billed to the AceDataCloud account.
+**Registered tool (decided by the user on 29 Nov 2026): the official Suno MCP**
+(`https://api.suno.com/mcp`, HTTP), signed in to the user's own **paid Suno Premier** account.
+- Why: the user already pays for it, and Premier assigns ownership of the output to the subscriber. That is the
+  clearest rights position for a competition entry.
+- The AceDataCloud reseller MCP (`https://suno.mcp.acedata.cloud/mcp`) is **not used**: it is a third party with
+  pay-per-call billing and less clear output rights.
+- **Authorise once:** run `/mcp` in Claude Code → `suno` → authenticate. The user signs in; the agent never types
+  credentials.
+- **Billing:** generation uses the Premier plan's credits. Check `account-usage` before a session. The money rule
+  still applies: ask the user before generating.
+- **Downloads** from a paid plan carry Suno's watermark/metadata (`paid_wm`). Keep it; never strip it.
 - **Without the MCP:** paste the same three inputs into suno.com by hand. The method is identical.
+
+Tool names below are the official Suno MCP's. Re-check each tool's schema in the session before use.
 
 | Step | Tool | Notes |
 |---|---|---|
-| Discover | `suno_list_models`, `suno_list_actions` | Free and static. Use them to confirm model IDs. Do not test auth by generating |
-| Theme master / cue | `suno_generate_custom_music` (title, style, lyrics = section tags, instrumental) | Custom mode is the default for scoring; inspiration mode ignores structure |
-| Fine control | `suno_generate_with_custom_model` | Exposes `instrumental`, `negative_tags`, `weirdness`, `style_influence`, `duration` (10–360 s target) |
-| Poll | `suno_get_task` / `suno_get_tasks_batch` | Async. Poll the task ID; never resubmit to check progress |
-| Variation of the theme | `suno_cover_music` | Same melody, new arrangement or register: the leitmotif's next state |
-| Lengthen to the act | `suno_extend_music` (`audio_id`, `continue_at` s) | At most 2–3 extends per cue before quality drops; continue at a bar line |
-| Fix one section | `suno_replace_section` | Repairs a bad bar range without losing the take |
-| Stems | `suno_stems_music`, `suno_extract_stem` | Split lead / pad / bass to mix under picture or drop an instrument; expect bleed and shared reverb |
-| Deliver | `suno_get_wav` (master), `suno_get_timing` (bar/beat map), `suno_get_midi` | WAV for the mix, never MP3. The timing map feeds §5 |
+| Account | `account-me`, `account-usage` | Plan and remaining credits. Do not test auth by generating |
+| Theme master / cue | `audio-create` (title, style, lyrics = section tags, instrumental, exclude, sliders) | Custom inputs are the default for scoring; free-text inspiration ignores structure |
+| Wait / poll | `audio-wait` | Async. Wait on the returned IDs; never resubmit to check progress |
+| Variation of the theme | `audio-covers-create` | Same melody, new arrangement or register: the leitmotif's next state |
+| Lengthen to the act | `audio-extensions-create` | At most 2–3 extends per cue before quality drops; continue at a bar line |
+| Fix one section | `audio-edit` | Replace a bad bar range without losing the take |
+| Stems | `audio-stems-create`, `audio-stems-retrieve` | Split lead / pad / bass to mix under picture; expect bleed and shared reverb |
+| Measure (R4 evidence) | `audio-analysis`, `audio-listen` / `audio-listen-wait` | Objective description of the take for the reviewer; the user still listens |
+| Timing / MIDI | `audio-lyrics-alignment` (section timing), `audio-midi` | Bar/section map feeds §5 |
+| Deliver | `audio-download` (WAV) | WAV for the mix, never MP3. Keep the `paid_wm` file as downloaded |
 
 Generate **2–4 takes per cue** and audition them against the picture, never solo. A cue that is
 beautiful on its own often fights the cut.
@@ -170,7 +177,7 @@ Log each rejection with its reason. The reason is what changes the next prompt.
 
 ## 5. Conform to picture
 
-- **Lay cues against named beats on the bar grid.** Use the `suno_get_timing` output, or tap the
+- **Lay cues against named beats on the bar grid.** Use the `audio-lyrics-alignment` section timing, or tap the
   tempo. Edit only on bar lines: cutting a fraction off a beat is audible.
 - **Use handles.** Start cues 1–2 bars early under room tone, and end with a 2–4 s tail or a
   `[End]` decay. Never butt-cut music on a picture cut unless that hard stop *is* the cue
@@ -216,10 +223,10 @@ Derived states. Each one is logged with its parent clip ID.
 
 | Cue | Act / beat | Method | Change |
 |---|---|---|---|
-| M2 "Ego" | II, the glass | `suno_replace_section` on M1's build | One voice isolates; the others thin out ("one note separates") |
+| M2 "Ego" | II, the glass | `audio-edit` (replace section) on M1's build | One voice isolates; the others thin out ("one note separates") |
 | M0 | III, flame out → failed strike | none | **Score absent** from the extinguish to the end of Act III. The strike is the loudest sound |
 | M3 "Warm Tone" | IV, the 15 s face hold | Extract one sustained note from M1's stems | Born from silence. No melody until the recognition, then 3 bars of the theme, faint |
-| M4 "No Other" | V, the walk → aerial | `suno_cover_music` of M1, fuller arrangement | All voices converge on the opening note; `[End]` lands on cut to black |
+| M4 "No Other" | V, the walk → aerial | `audio-covers-create` of M1, fuller arrangement | All voices converge on the opening note; `[End]` lands on cut to black |
 | Final | black | none | Silence, then one Seedance strike sound |
 
 ## 7. Handoff checklist
