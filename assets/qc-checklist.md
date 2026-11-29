@@ -34,6 +34,15 @@ Score each 0–5, then `weighted = Σ (score ÷ 5 × weight)`.
 
 ## Gate 2 — POST-GENERATION, per clip
 
+Gates 2 and 3 are scored by the four-reviewer
+[Generation Review Board](../references/generation-review-board.md), not by the person who wrote the prompt.
+- R1 vision-logic: G2, G3, G5.
+- R2 consistency: G1, G6, Q1, Q4.
+- R3 scene-angle: G4, Q1, Q3.
+- R4 sound: Q5.
+
+The board's evidence pack replaces the "watch four times" pass below when the reviewer is an agent.
+
 Watch each clip four times: once at speed for the whole, once at 0.25× for hands and face, once
 with the sound off, once with the sound only. The last two are not padding — picture errors hide
 under plausible audio, and audio errors hide under picture you have already accepted.
@@ -88,7 +97,7 @@ sequence row.
 | Q1 | 25 | Splice continuity | Identity, wardrobe, prop state, and light state hold across every splice; end state of shot N matches start state of N+1 | F1, F7, F19 |
 | Q2 | 20 | Rhythm | ASL matches the scene's subject; no shot outstays its information; the cut has a shape rather than a constant pulse | — |
 | Q3 | 15 | Geography & direction | The 180° line is respected or deliberately broken; eyelines match; direction of travel is consistent | F7, F17 |
-| Q4 | 15 | Look uniformity | One grade pass across all clips; no clip is brighter, warmer, or grainier than its neighbours | F12, F16 |
+| Q4 | 15 | Look uniformity | One grade pass across all clips; no clip is brighter, warmer, or grainier than its neighbours; `grade.py stats` shows no unexplained outlier and no clip pumping > 2% ([grading](../references/color-grading-and-finishing.md)) | F12, F16 |
 | Q5 | 15 | Sound | One continuous bed under the whole scene; no tone change at any picture cut; lip movement matches any spoken line | F15, F18 |
 | Q6 | 10 | Story delivered | A viewer who has not read the script understands what happened and what it cost | — |
 

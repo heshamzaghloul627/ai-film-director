@@ -402,7 +402,7 @@ AFTER   Close-up of a folded newspaper on the table, headline block out of focus
 - Fix L2: shorten; drift is cumulative.
 - Fix L4: rebuild the keyframe with unmistakable directional light — a visible practical in frame anchors the model far better than a described one.
 - Fix L4.5: a v2v relight pass on the delivered clip imposes one key side and one colour temperature across its whole length; take it before L4 whenever the blocking and the performance are already right.
-- Fix L6: stabilize small drift with a grade in the edit before regenerating.
+- Fix L6: stabilize small drift with a grade in the edit before regenerating — `scripts/grade.py match` to the scene's reference shot; exposure pumping inside one clip takes `--deflicker`. See [color-grading-and-finishing.md](color-grading-and-finishing.md).
 
 ```text
 BEFORE  She sits by the window and turns toward camera.
@@ -466,7 +466,7 @@ AFTER   Medium close-up, he is turned three-quarters away, mouth not visible. Hi
 - Fix L1: convert the style into measurable mechanics — focal length, depth of field, palette by name, contrast level, grain, key quality. Mechanics reproduce; moods do not.
 - Fix L4: regenerate keyframes from one seed and one reference image so the film shares a source look.
 - Fix L4.5: a v2v regrade or restyle pass pulls the delivered clip onto the film's look without regenerating the take under it.
-- Fix L6: unify in the grade. A consistent LUT across shots hides more drift than any prompt.
+- Fix L6: unify in the grade. A consistent LUT across shots hides more drift than any prompt — match first, then one look per scene ([color-grading-and-finishing.md](color-grading-and-finishing.md)).
 
 ```text
 BEFORE  In the style of a moody arthouse film, beautiful cinematography, atmospheric.

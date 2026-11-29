@@ -72,6 +72,9 @@ Fill every field. Delete nothing; write `n/a — <reason>` if a field genuinely 
 - Dominant / accent / forbidden: <plain color words, not brand names>
 - Saturation / contrast: <low | mid | high, each>
 - Color script: <how the balance moves beat by beat>
+- Grade plan: <anchor tone; per scene: reference shot, look preset or params, mix 0.6–0.85;
+  one film-level pass>. Generate close to the graded look; a grade moves colour 10–20%, not
+  from firelight to moonlight. See ../references/color-grading-and-finishing.md
 
 ## Production design anchors and era lock
 - Era: <place and year> · Anchors: <5-8 specific objects, materials, finishes>

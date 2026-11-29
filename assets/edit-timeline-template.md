@@ -119,7 +119,9 @@ why in one sentence, the cut is wrong, not the number.
    them. Re-run the arithmetic afterwards, because the total has changed.
 7. Cut foley and spot FX to frame; place J- and L-cuts for dialogue.
 8. Place music, if the scene has any, against named beats.
-9. One grade pass across all clips, applied after assembly, never per clip.
+9. One grade pass across all clips, applied after assembly, never per clip: match to each scene's
+   reference shot, one look per scene, one film pass, per
+   [color grading and finishing](../references/color-grading-and-finishing.md).
 10. Run the SEQUENCE gate in [qc checklist](qc-checklist.md) before export.
 
 ## Export block

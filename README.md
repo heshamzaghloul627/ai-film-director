@@ -70,6 +70,15 @@ shots, contact sheets, loudness curve, burned-in subtitle strips.
 python scripts/analyze_film.py "https://www.youtube.com/watch?v=..." out/ --subs
 ```
 
+`scripts/grade.py` finishes the picture: measures every clip (black, mid, white, colour cast,
+exposure flicker), matches each clip to a reference shot, builds look LUTs from restrained
+presets or a params file, deflickers, debands, adds luma grain and renders a tagged Rec.709
+ProRes or H.264 master. The `.cube` files load into DaVinci Resolve for a colorist.
+
+```bash
+python scripts/grade.py batch clips/sc01 --ref clips/sc01/SH03.mp4 --look look.cube --deflicker --deband --grain 6 --out grade/sc01
+```
+
 **Suno MCP (score generation).** `references/suno-scoring.md` drives the open-source
 [AceDataCloud SunoMCP](https://github.com/AceDataCloud/SunoMCP) (MIT). It handles instrumental
 mode, extend, cover, stems, WAV and the timing map. To add it to your film project:
@@ -93,7 +102,8 @@ references/
   lily-analysis.md            benchmark: dialogue drama
   competition-rubric.md       jury pillars, known rule sets, red flags
   cinematic-language.md  blocking-and-staging.md  lighting-and-color.md  continuity-bible.md
-  editing-and-assembly.md  sound-and-dialogue.md  suno-scoring.md  genre-playbooks.md
+  editing-and-assembly.md  color-grading-and-finishing.md  sound-and-dialogue.md
+  suno-scoring.md  generation-review-board.md  genre-playbooks.md
   product-and-macro.md
   production-workflow.md  prompt-lexicon.md  failure-modes.md
   ai-video-tool-adapters.md  image-model-adapters.md
@@ -101,6 +111,8 @@ references/
 assets/                       templates: film brief, production log, beat sheet, director's book,
                               shot plan, keyframe/video prompts, sound plan, edit timeline, QC
 scripts/analyze_film.py       reference-film measurement
+scripts/grade.py              shot matching, look LUTs, deflicker/deband/grain, master render
+scripts/review_prep.py        evidence packs for the 4-reviewer Generation Review Board (frames, pairs, audio, sync)
 ```
 
 ## Credits and license
