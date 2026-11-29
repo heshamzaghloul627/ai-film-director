@@ -115,8 +115,9 @@ The landmark slot is unchanged and matters more: a crack, a knot or a chip with 
 **Real-object anchors.** An object character must behave like the real object it is made of. Write one line per
 behaviour the film shows: how it lights, burns, breaks, bends or wears. Paste it into every prompt where that
 behaviour is on screen, and list it in the bible so the Review Board can check against it. Two examples:
-- a struck match: "the flame grows straight out of the sulfur head itself, its blue base touching the sulfur, no
-  wick";
+- a struck match: "the whole rounded crown of the sulfur head is burning; the fire wraps the crown like a cap and
+  rises in a soft rounded tongue", with "wick, candle" in the negative tail only. A "no wick" inside the anchor
+  summons the wick; see the keyframe template;
 - a clay figure: "the clay dents and smears; it never stretches like rubber".
 
 **Framing that crops the body.** The string is pasted verbatim, but a tight shot can exclude the parts it describes. In an ECU of the head, a pasted chest mark or wardrobe anchor makes the model widen the frame, or light the body, to show it. For a crop like that, paste the head part of the string verbatim, and add "the body is below the frame". Paste the whole string again as soon as the body is back in frame. Mark the partial paste in the prompt log, so R2 knows which marks it can check.

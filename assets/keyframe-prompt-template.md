@@ -137,6 +137,12 @@ era class was pruned to the three instances that could actually appear at this s
 frame's own risks took the space. Where the model exposes a negative field, put all six `NEG_BASE`
 classes in it and keep only those two frame-specific lines inline.
 
+**Never negate inside a positive slot, and keep it out of the invariant clauses too.** "A flame on the head, no wick,
+no candle stub" puts *wick* and *candle* into the description the model paints from, and it paints them. Describe the
+wanted state in positive, physical words ("the whole rounded crown is burning; the fire wraps it like a cap"). Name
+the unwanted instance only in the negative tail or field. A pasted invariant that carries a "no X" inside it carries
+the defect into every prompt it is pasted into.
+
 ## Template — last frame
 
 The last frame is the first frame plus one completed change. Reuse slots 2, 3, 5, 6, 7, 9 word
