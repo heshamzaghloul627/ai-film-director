@@ -128,6 +128,10 @@ behaviour is on screen, and list it in the bible so the Review Board can check a
 
 **Framing that crops the body.** The string is pasted verbatim, but a tight shot can exclude the parts it describes. In an ECU of the head, a pasted chest mark or wardrobe anchor makes the model widen the frame, or light the body, to show it. For a crop like that, paste the head part of the string verbatim, and add "the body is below the frame". Paste the whole string again as soon as the body is back in frame. Mark the partial paste in the prompt log, so R2 knows which marks it can check.
 
+The same holds for **angle**. A mark on the front of the body, such as "a knot at the centre of the chest", pulls the
+torso square to the camera in a profile shot, so the body faces us while the head turns 90°. Paste only the marks
+this angle can show. Hold the turned-away mark back until the angle shows it again.
+
 Watch for words that summon a neighbouring object's prior. "A flame rising from the top of the head" reads as a
 candle, and the model adds a wick that no match has. Describe the physical source of the behaviour, not only where
 it sits.
