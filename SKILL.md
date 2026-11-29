@@ -87,6 +87,7 @@ independent sections. Read the index, read the one section, stop.
 | Image/keyframe/storyboard-panel prompts | E | `assets/keyframe-prompt-template.md`, `references/image-model-adapters.md`, `assets/qc-checklist.md` — Gate 1 is a hard gate on this step |
 | Video motion prompts from existing images | F | `assets/video-prompt-template.md`, `references/prompt-lexicon.md`, `references/ai-video-tool-adapters.md` |
 | Recurring characters/locations across shots | G | `references/continuity-bible.md` |
+| Character/look reference stills when the video host has no image model | G | `references/image-model-adapters.md` (NanoBanana / Gemini-image class; registry row 4b: Google Flow) |
 | Sound design, music, dialogue, voice-over | H | `assets/sound-plan-template.md`, `references/sound-and-dialogue.md`, `references/winning-patterns.md` §4–5 |
 | Generate the score / music cues with Suno (or "Suno MCP") | H | `references/suno-scoring.md` (after the music brief exists in the sound plan) |
 | "I have clips — how do I cut them together?" | I | `assets/edit-timeline-template.md`, `references/editing-and-assembly.md`, `references/winning-patterns.md` §3 |
@@ -299,6 +300,7 @@ new one is added (montage, grading, sound, upscaling…), register it in the sam
 | 2 | 2 | Beats | `assets/beat-sheet-template.md` | User approval |
 | 3 | 3 | Director's book, bible, colour script, grade plan, music strategy | `assets/director-book-template.md`, `references/continuity-bible.md`, `references/lighting-and-color.md` | User approval |
 | 4 | 4 | Blocking, shot plan, runtime/ASL | `assets/shot-plan-template.md`, `references/blocking-and-staging.md` | User approval |
+| 4b | 3 | Reference stills **only** (character sheets, state refs, location refs) when the video host has no image model: **Google Flow (Nano Banana Pro / Nano Banana)** on the user's own Google account, by the method "approved still + one change via edit". Never in the film; never used as a first or last frame on pixelpilot (its pixels would enter the film, distort the 70% Seedance share and import another tool's terms) — on pixelpilot it is attached as a **reference image** only. Log each file in `production/refs/PROVENANCE.md` and `production/log.md` | `references/image-model-adapters.md` (NanoBanana / Gemini-image class) | **R1 + R2** → user approval → logged in PROVENANCE.md + log.md |
 | 5 | 5 | Keyframes, sheets, plates: Seedance via pixelpilot.media (organiser's studio). pixelpilot has no image model, so a still is a frame taken from a short reference-to-video clip; that route needs user approval | `assets/keyframe-prompt-template.md`, `references/image-model-adapters.md`, `scripts/review_prep.py still` | Gate 1 → **Review Board** → user approval of hero frames |
 | 6 | 5 | Motion prompts | `assets/video-prompt-template.md`, `references/ai-video-tool-adapters.md` | Gate 1 |
 | 7 | 6 | Video takes (Seedance via pixelpilot.media, the organiser's studio) | adapters, `references/failure-modes.md`, `scripts/review_prep.py clip`/`pair` | **Review Board** per take → SELECT |

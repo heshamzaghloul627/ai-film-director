@@ -57,6 +57,13 @@ Short blocks for the three classes that carry most stills work in this pipeline,
 - Rules — phrase every edit as hold-plus-change with the holds named (§4); this is the class §6 assumes when it says derive the last frame rather than write it. Aspect is `part`: the output tends to inherit the input image's shape, so the delivery ratio is decided in the file you upload, not in a parameter. Seed is `varies`, so do not run single-word A/B tests here — A/B with reference images instead. Chain at most 2–3 edits from one master.
 - Typical failure and fix — it re-generated instead of editing, background objects shifted, and you no longer have a pair. Fix: flip between the two files to catch it, restate the holds as a list of nameable objects rather than "same everything", and go back to the master instead of editing the edit.
 
+
+**Host: Google Flow (registry row 4b).** When the video host (e.g. pixelpilot.media) exposes no image model, make
+character and look reference stills on Google Flow with Nano Banana Pro on the user's own account. They are reference
+inputs only (never a first/last frame on the video host, never in the film): log each in `production/refs/PROVENANCE.md` (prompt, date, account, file) and disclose them as reference
+inputs. Never re-encode or strip the Flow mark. Lesson (NO OTHER, 29 Nov 2026): a body-only crop of the style ref plus a
+head-only still beats any text-only head description; text alone kept adding a nose, sclera eyes and thin brows.
+
 #### Seedream / 即梦 class
 
 - Surfaces to exploit — 图生图 with a strength dial, 局部重绘, reference images, 负向提示, seed, and stills for the 首尾帧 path on the video side.
