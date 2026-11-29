@@ -119,6 +119,8 @@ behaviour is on screen, and list it in the bible so the Review Board can check a
   wick";
 - a clay figure: "the clay dents and smears; it never stretches like rubber".
 
+**Framing that crops the body.** The string is pasted verbatim, but a tight shot can exclude the parts it describes. In an ECU of the head, a pasted chest mark or wardrobe anchor makes the model widen the frame, or light the body, to show it. For a crop like that, paste the head part of the string verbatim, and add "the body is below the frame". Paste the whole string again as soon as the body is back in frame. Mark the partial paste in the prompt log, so R2 knows which marks it can check.
+
 Watch for words that summon a neighbouring object's prior. "A flame rising from the top of the head" reads as a
 candle, and the model adds a wick that no match has. Describe the physical source of the behaviour, not only where
 it sits.
@@ -129,6 +131,12 @@ Before the bible is locked, run one cheap probe batch per character and per loca
 
 - **Facts that fight the model's prior.** A posture the model keeps straightening, an open bright background it keeps populating, a mark it keeps moving or dropping. Do not spend retries rewording these. Move the fact out of the invariant clause into per-shot staging (blocking, framing) or into the composition (darkness, a wall, a crop that removes the space the model fills).
 - **Marks on the far side.** Check every identity landmark against the scene's 180° line and the character's usual screen side. A mark on the side of the body that faces away from camera in most shots is invisible to the reviewer, and so proves nothing. Move it to the side that faces camera, and say so in the character record.
+
+- **Pose travels with the reference.** An attached reference image carries the character's pose as strongly as
+  their identity. When the sheet draws a stoop or a hung head, text asking for "neck upright" loses every time. Draw
+  the sheet in the character's resting pose for the film. A shot that needs another pose gets a crop or a
+  neutral-pose view of the sheet, or its blocking is rewritten around the sheet's pose. Never try to reword the
+  prompt against the reference.
 
 Fix the string before it enters a single production prompt. After that it propagates by copy.
 
