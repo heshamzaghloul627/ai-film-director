@@ -22,8 +22,8 @@
 
 ## Tools referenced (not included)
 
-- AceDataCloud SunoMCP (MIT), <https://github.com/AceDataCloud/SunoMCP> — the MCP server that
-  `references/suno-scoring.md` §3 maps tool names to. Not vendored.
+- Official Suno MCP, <https://api.suno.com/mcp> — the MCP server that `references/suno-scoring.md` §3 maps
+  tool names to. A hosted service used under Suno's own Terms of Service; nothing is vendored.
 
 ## cinematic-director 2.1.0 — license text
 ```text

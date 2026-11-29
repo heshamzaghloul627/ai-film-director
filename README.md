@@ -79,18 +79,19 @@ ProRes or H.264 master. The `.cube` files load into DaVinci Resolve for a colori
 python scripts/grade.py batch clips/sc01 --ref clips/sc01/SH03.mp4 --look look.cube --deflicker --deband --grain 6 --out grade/sc01
 ```
 
-**Suno MCP (score generation).** `references/suno-scoring.md` drives the open-source
-[AceDataCloud SunoMCP](https://github.com/AceDataCloud/SunoMCP) (MIT). It handles instrumental
-mode, extend, cover, stems, WAV and the timing map. To add it to your film project:
+**Suno MCP (score generation).** `references/suno-scoring.md` drives the **official Suno MCP**
+(`https://api.suno.com/mcp`), signed in to your own paid Suno account (Pro or Premier, which assign
+ownership of the output to you). It handles instrumental mode, extend, cover, section edit, stems
+and WAV download. To add it to your film project:
 
 ```bash
-claude mcp add --transport http --scope project suno https://suno.mcp.acedata.cloud/mcp
-claude mcp login suno   # or /mcp → suno → authenticate
+claude mcp add --transport http --scope project suno https://api.suno.com/mcp
+# then /mcp → suno → authenticate (you sign in to Suno yourself)
 ```
 
-Generation is billed to an AceDataCloud account. Check that its terms give you commercial rights
-to the output, or regenerate the final cues in your own paid Suno account. Without the MCP, the
-same prompts work pasted into suno.com.
+Generation uses your Suno plan's credits. Commercial use requires a permitted download, and Suno's
+watermark/metadata must stay on the file. Third-party Suno resellers are not used: their output
+rights are less clear. Without the MCP, the same prompts work pasted into suno.com.
 
 ## Structure
 

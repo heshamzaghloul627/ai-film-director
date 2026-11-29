@@ -299,9 +299,9 @@ new one is added (montage, grading, sound, upscaling…), register it in the sam
 | 2 | 2 | Beats | `assets/beat-sheet-template.md` | User approval |
 | 3 | 3 | Director's book, bible, colour script, grade plan, music strategy | `assets/director-book-template.md`, `references/continuity-bible.md`, `references/lighting-and-color.md` | User approval |
 | 4 | 4 | Blocking, shot plan, runtime/ASL | `assets/shot-plan-template.md`, `references/blocking-and-staging.md` | User approval |
-| 5 | 5 | Keyframes (Seedream / image model) | `assets/keyframe-prompt-template.md`, `references/image-model-adapters.md` | Gate 1 → **Review Board** → user approval of hero frames |
+| 5 | 5 | Keyframes (Seedream / Seedance via pixelpilot.media (organiser's studio)) | `assets/keyframe-prompt-template.md`, `references/image-model-adapters.md` | Gate 1 → **Review Board** → user approval of hero frames |
 | 6 | 5 | Motion prompts | `assets/video-prompt-template.md`, `references/ai-video-tool-adapters.md` | Gate 1 |
-| 7 | 6 | Video takes (Seedance) | adapters, `references/failure-modes.md` | **Review Board** per take → SELECT |
+| 7 | 6 | Video takes (Seedream / Seedance via pixelpilot.media (organiser's studio)) | adapters, `references/failure-modes.md` | **Review Board** per take → SELECT |
 | 8 | 7 | Music cues (official Suno MCP, user's paid Premier plan) | `references/suno-scoring.md` | **R4** + user listening approval |
 | 9 | 7 | Montage: assembly → rough cut | `assets/edit-timeline-template.md`, `references/editing-and-assembly.md`, `scripts/analyze_film.py` | **Review Board (sync pass)** + Gate 3 ≥ 85 |
 | 10 | 7 | Sound mix, picture lock | `assets/sound-plan-template.md`, `references/sound-and-dialogue.md` | **R2, R3, R4 sync** on the locked cut |
