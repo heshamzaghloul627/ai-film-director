@@ -51,7 +51,7 @@ under plausible audio, and audio errors hide under picture you have already acce
 |---|---|---|---|---|
 | G1 | 25 | Identity & wardrobe | Face, build, hair, the checkable anchor, and every garment hold from the first frame to the last | F1, F16 |
 | G2 | 20 | Action & end state | The requested action happened, once, and the clip ends on the pose you specified; the clip is an event, not a still frame drifting under a camera move | F2, F4, F5 |
-| G3 | 20 | Motion, anatomy, physics | Limbs and fingers stay countable; weight, contact, and gravity read correctly; speed matches life | F3, F10, F13, F14 |
+| G3 | 20 | Motion, anatomy, physics | Limbs and fingers stay countable; weight, contact, and gravity read correctly; speed matches life; every object behaves like the real thing it is made of (material truth: a match flame grows out of the sulfur, no wick) | F3, F10, F13, F14 |
 | G4 | 10 | Camera behavior | One move, the one you asked for, at the distance you asked for; no unrequested drift or zoom | F6, F17 |
 | G5 | 15 | Frame integrity | No extra people or objects; nothing that was in frame at the head of the clip has gone missing or come back changed at the tail; no rendered text or watermark; no morphing background | F9, F11, F19 |
 | G6 | 10 | Look consistency | Lighting direction, level, color temperature, and grain hold across the clip | F12, F16 |

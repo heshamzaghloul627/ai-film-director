@@ -15,7 +15,7 @@ fails in four independent ways, and each needs a different kind of attention:
 
 | Reviewer | Watches for | QC rows | F-codes it may raise |
 |---|---|---|---|
-| **R1 Vision-logic** | Physical and logical impossibility *inside* the frame: a limb passing through a solid object, contact without touch, objects floating, a flame burning sideways in still air, a crack that heals, smoke that runs backwards, a hand-off with no hand, cause before effect | G2, G3, G5 | F3, F4, F5, F9, F10, F11, F13, F14, F19 |
+| **R1 Vision-logic** | Physical and logical impossibility *inside* the frame: a limb passing through a solid object, contact without touch, objects floating, a flame burning sideways in still air, a crack that heals, smoke that runs backwards, a hand-off with no hand, cause before effect. **Material truth:** every object behaves like the real thing it is made of (a match flame grows out of the sulfur head with no wick, wood splinters and does not bend like rubber, paper tears and does not stretch), judged against the bible's real-object anchors and the user's reference images | G2, G3, G5 | F3, F4, F5, F9, F10, F11, F13, F14, F19 |
 | **R2 Consistency** | The *same* character, prop and world in every shot: silhouette, proportions, identity marks (e.g. the Hero's knot, the Giver's split), materials, wardrobe or wrap, the head/flame state the shot plan demands, the age stage, palette and grain; for voiced films the *same voice* (timbre, pitch range, accent) | G1, G6, Q1, Q4 | F1, F7, F12, F15, F16 |
 | **R3 Scene-angle (spatial continuity)** | A new angle on the same moment shows the *same* space: what sits left and right of the character, the walls, props and background, light direction and colour, time of day, character positions and facing, the 180° line, eyelines, direction of travel, the end state of shot N against the start state of N+1 | G4, Q1, Q3 | F6, F7, F12, F17, F19 |
 | **R4 Sound** | Audio is correct for the scenario and in sync with picture: Seedance foley matches the visible action and material, ambience matches the space, the Suno cue follows the music brief (function, instrumentation, tempo, shape, `must_not`), silence where the plan says silence. After montage: every hit lands on its frame, cues enter and exit on the planned beats, no tone change at a splice, loudness is in range | Q5, the sound plan, the music brief | F15, F18 |
@@ -70,6 +70,21 @@ Each reviewer also gets the **spec** it judges against:
 - the user's reference images.
 
 Reviewers get the spec and the evidence, **never the generator's opinion** of the take.
+
+**The spec is not the ceiling.** The prompt and the bible are written by the same director whose blind spots the
+board exists to catch. A reviewer therefore also judges every frame against two references the spec cannot
+overrule:
+- the real object the thing is made of;
+- the user's reference images.
+
+A wick on a match head is a defect even when the prompt asked for "a flame rising from the top". When the spec
+wording invites the defect, the reviewer tags the finding **`SPEC-DEFECT`** and quotes the wording. The director then
+fixes the bible or the prompt, not only the take.
+
+**Severity floor for recurring elements.** A material-truth or identity defect on something that recurs (a
+character's head, a signature prop, the film's light source) is at least **MAJOR**, even when it is small in this
+frame, because the selected frame becomes the reference for every later shot. When severity is uncertain, the
+reviewer asks: "would this look wrong to someone who has held the real object?" If yes, it is MAJOR.
 
 ## How to run it
 

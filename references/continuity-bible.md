@@ -112,6 +112,17 @@ A character that is an object, a puppet or a figure (a matchstick, a toy, a clay
 
 The landmark slot is unchanged and matters more: a crack, a knot or a chip with a side and a length. Progressive state (a head that burns down, a flame that is lit or not, a wrap that tears) stays out of the string and goes in the [state-change ledger](#state-change-ledger), exactly as wet hair does for a person.
 
+**Real-object anchors.** An object character must behave like the real object it is made of. Write one line per
+behaviour the film shows: how it lights, burns, breaks, bends or wears. Paste it into every prompt where that
+behaviour is on screen, and list it in the bible so the Review Board can check against it. Two examples:
+- a struck match: "the flame grows straight out of the sulfur head itself, its blue base touching the sulfur, no
+  wick";
+- a clay figure: "the clay dents and smears; it never stretches like rubber".
+
+Watch for words that summon a neighbouring object's prior. "A flame rising from the top of the head" reads as a
+candle, and the model adds a wick that no match has. Describe the physical source of the behaviour, not only where
+it sits.
+
 ### Probe the bible before locking it
 
 Before the bible is locked, run one cheap probe batch per character and per location, using the identity string and the location lock as written. Read the probe for two things:
