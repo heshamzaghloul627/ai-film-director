@@ -9,6 +9,11 @@ Usage:
     python review_prep.py clip <video> --out <dir> [--fps 4] [--dense-fps 8]
     python review_prep.py pair <shotA> <shotB> --out <dir>
     python review_prep.py sync <cut> --out <dir> [--cues cues.csv] [--tolerance-frames 2]
+    python review_prep.py still <image>... --out <dir> [--views N]
+
+`still` is for keyframes, character sheets and location plates (one batch of candidates = one pack):
+per image a folder with full.jpg (<= 1600 px wide) and, with --views N, viewK.jpg crops each centred
+on one figure (columns that differ from the background, split into N runs; equal strips as fallback).
 
 cues.csv columns: name,time_s[,kind]   (kind e.g. hit, cue_in, cue_out, silence_in)
 
@@ -275,6 +280,65 @@ def cmd_sync(args):
     print("sync report:", os.path.join(args.out, "sync.md"))
 
 
+def figure_runs(path, w, h, n):
+    """Return n (x0, x1) column spans in source pixels, each centred on one figure of a sheet."""
+    sw = 400
+    sh = max(1, int(round(h * sw / float(w))))
+    raw = run(["ffmpeg", "-v", "error", "-i", path, "-vf", "scale=%d:%d,format=gray" % (sw, sh),
+               "-frames:v", "1", "-f", "rawvideo", "-"]).stdout
+    px = array.array("B", raw[: sw * sh])
+    row = lambda y: px[y * sw:(y + 1) * sw]
+    top = sorted(row(min(2, sh - 1)))
+    bg = top[sw // 2]  # background level, read from the top rows
+    score = [sum(abs(px[y * sw + x] - bg) for y in range(0, sh, 2)) for x in range(sw)]
+    thr = max(score) * 0.15 if score else 0
+    runs, x = [], 0
+    while x < sw:
+        if score[x] > thr:
+            s0 = x
+            while x < sw and score[x] > thr:
+                x += 1
+            runs.append([s0, x])
+        x += 1
+    while len(runs) > n:  # merge the two closest neighbours
+        i = min(range(len(runs) - 1), key=lambda k: runs[k + 1][0] - runs[k][1])
+        runs[i][1] = runs[i + 1][1]
+        del runs[i + 1]
+    if len(runs) < n:
+        runs = [[k * sw // n, (k + 1) * sw // n] for k in range(n)]
+    out, scale = [], w / float(sw)
+    for a, b in runs:
+        cx = (a + b) / 2.0 * scale
+        half = max((b - a) / 2.0 * scale, w / (2.0 * n)) + w / 40.0
+        x0, x1 = max(0, int(cx - half)), min(w, int(cx + half))
+        out.append((x0, x1))
+    return out
+
+
+def cmd_still(args):
+    os.makedirs(args.out, exist_ok=True)
+    pack = {}
+    for src in args.images:
+        meta = probe(src)
+        w, h = meta["width"], meta["height"]
+        name = os.path.splitext(os.path.basename(src))[0]
+        d = os.path.join(args.out, name)
+        os.makedirs(d, exist_ok=True)
+        run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", "scale='min(1600,iw)':-2", "-frames:v", "1",
+             "-q:v", "2", os.path.join(d, "full.jpg")])
+        entry = {"source": os.path.abspath(src), "size": [w, h]}
+        if args.views and args.views > 1:
+            spans = figure_runs(src, w, h, args.views)
+            for k, (x0, x1) in enumerate(spans, 1):
+                run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf",
+                     "crop=%d:%d:%d:0,scale=-2:'min(1100,ih)'" % (x1 - x0, h, x0), "-frames:v", "1",
+                     "-q:v", "2", os.path.join(d, "view%d.jpg" % k)])
+            entry["views"] = [{"file": "view%d.jpg" % k, "x0": a, "x1": b} for k, (a, b) in enumerate(spans, 1)]
+        pack[name] = entry
+    json.dump(pack, open(os.path.join(args.out, "meta.json"), "w"), indent=2)
+    print("still pack:", args.out, "|", len(pack), "image(s)", "| views %s" % (args.views or 1))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -284,11 +348,13 @@ def main():
     p = sp.add_parser("pair"); p.add_argument("shot_a"); p.add_argument("shot_b"); p.add_argument("--out", required=True)
     s = sp.add_parser("sync"); s.add_argument("cut"); s.add_argument("--out", required=True)
     s.add_argument("--cues"); s.add_argument("--tolerance-frames", type=int, default=2)
+    st = sp.add_parser("still"); st.add_argument("images", nargs="+"); st.add_argument("--out", required=True)
+    st.add_argument("--views", type=int, default=1)
     args = ap.parse_args()
     for tool in ("ffmpeg", "ffprobe"):
         if not shutil.which(tool):
             sys.exit("%s not found on PATH" % tool)
-    {"clip": cmd_clip, "pair": cmd_pair, "sync": cmd_sync}[args.cmd](args)
+    {"clip": cmd_clip, "pair": cmd_pair, "sync": cmd_sync, "still": cmd_still}[args.cmd](args)
 
 
 if __name__ == "__main__":

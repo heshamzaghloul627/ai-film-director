@@ -60,7 +60,7 @@ Short blocks for the three classes that carry most stills work in this pipeline,
 #### Seedream / 即梦 class
 
 - Surfaces to exploit — 图生图 with a strength dial, 局部重绘, reference images, 负向提示, seed, and stills for the 首尾帧 path on the video side.
-- Rules — write the whole prompt in Chinese, craft terms included; the culturally specific nouns in [prompt-lexicon.md](prompt-lexicon.md) are the reason this class beats an English-first model on period-Chinese subject matter, and they only resolve in Chinese. Check which way the strength dial points before trusting a number (§6). Exclusions go in 负向提示 as a comma-separated list; keep 不 and 没有 out of the positive prompt.
+- Rules — write the whole prompt in Chinese, craft terms included, when the subject is culturally Chinese or the project's prompt language is Chinese. The culturally specific nouns in [prompt-lexicon.md](prompt-lexicon.md) are the reason this class beats an English-first model on period-Chinese subject matter, and they only resolve in Chinese. Otherwise write in the project's prompt language (an English-first UI takes English well), and freeze that one language for the whole project. Switching language between shots is paraphrase, and paraphrase drifts. Check which way the strength dial points before trusting a number (§6). Exclusions go in 负向提示 as a comma-separated list; keep 不 and 没有 out of the positive prompt.
 - Typical failure and fix — the costume is right and the room came back contemporary. Fix: name three period objects and one period light source as positive facts instead of banning a category — F8 in [failure-modes.md](failure-modes.md).
 
 ## 3. Keyframe prompt anatomy: nine slots, then constraints
@@ -93,6 +93,12 @@ Two hard rules for slot 3: no emotion words and no attractiveness words. "Anxiou
 | Instruction editing | 1 generation | everything except the one named change | first/last pairs, wardrobe changes, expression changes |
 | Face inpaint | 1–3 generations | repairs one bad frame | a keeper frame with a wrong face |
 | Cut around it | free | nothing — it hides the problem | the drift is unfixable and the shot is short or wide |
+
+The Cost column is typical, not guaranteed. Each rung's availability and price differ per tool and per plan: an
+instruction-edit or inpaint feature can be absent, or paid even on an "unlimited" plan. Check the rung on the actual
+tool before planning a repair on it. Where it is missing or paid, fall back to a reference-bound regeneration: attach
+the master image as the reference and phrase the prompt as hold-plus-change (template below). Expect it to keep
+identity better than it applies the change.
 
 ### Identity string
 

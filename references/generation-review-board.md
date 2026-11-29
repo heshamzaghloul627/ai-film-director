@@ -43,6 +43,8 @@ Reviewers cannot watch a video or hear audio. They judge **evidence**, so the pa
 python scripts/review_prep.py clip  production/takes/SH12_v03.mp4 --out production/reviews/SH12_v03/
 python scripts/review_prep.py pair  production/takes/SH11_v02.mp4 production/takes/SH12_v03.mp4 --out production/reviews/SH12_v03/pair_SH11/
 python scripts/review_prep.py sync  production/cuts/act2_rough.mp4 --cues production/cue-sheet.csv --out production/reviews/act2_rough/
+python scripts/review_prep.py still production/keyframes/SH12_v02*.png --out production/reviews/SH12_kf_v02/            # keyframes, plates
+python scripts/review_prep.py still production/refs/CHAR-hero_v01*.png --views 4 --out production/reviews/CHAR-hero_v01/  # turnaround sheets
 ```
 
 - **`clip`** writes:
@@ -53,6 +55,9 @@ python scripts/review_prep.py sync  production/cuts/act2_rough.mp4 --cues produc
   - `wave.png` and `spectrum.png`;
   - `audio.json`: integrated loudness, true peak, silences, onset times.
 - **`pair`** writes the last frame of shot A beside the first frame of shot B, and both contact sheets, for R3 and R2.
+- **`still`** writes, per image, `full.jpg` (≤ 1600 px wide) and, with `--views N`, `view1.jpg`…`viewN.jpg`, each
+  crop centred on one figure of a turnaround sheet. It also writes one `meta.json` for the batch (source paths, sizes,
+  crop spans). Use it for every character sheet, location plate and keyframe.
 - **`sync`** lists audio onsets against picture events (cuts and motion peaks), with the offset in frames. With
   `--cues` it also checks each planned cue entry and exit against the cut.
 
@@ -81,6 +86,17 @@ Each brief contains:
 before each pass. Do not carry conclusions between passes.
 
 Reviewers do not regenerate and do not edit prompts. They report.
+
+**Batches.** Image tools return several candidates per run.
+- The board reviews the batch as **one generation event**: one evidence pack (`still` over all candidates) and one
+  set of reviewers.
+- Each reviewer scores and recommends **per candidate**, and the verdict selects at most one.
+- The three-strike count is **per batch**, not per candidate.
+
+**Budget the board.** Reviewer runs scale with shots × generations × rounds × reviewers. A 60-shot film reviewed on
+keyframes and takes, with one to three rounds each, runs to several hundred reviewer runs. Plan that in the
+schedule, not after it. R3 is n/a on a keyframe or plate until another frame of the same scene exists. Never drop a
+reviewer the table above requires to save time.
 
 ## Output — one file per reviewer, one verdict per take
 

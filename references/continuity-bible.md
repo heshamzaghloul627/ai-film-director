@@ -102,6 +102,25 @@ MEI (same as the reference image, keep her consistent, do not change her face)
 
 This addresses a memory the model does not have. Reference-image binding is a control surface, not a sentence — see [image-model-adapters.md](image-model-adapters.md). Negative instructions about identity do not preserve identity; the positive description does.
 
+### Object and puppet characters
+
+A character that is an object, a puppet or a figure (a matchstick, a toy, a clay figure) keeps the same budget and the same audit, with three slots remapped:
+
+1. **Age → construction stage.** One fixed fact about how far the object is built or worn: "a new, unsanded matchstick figure", "a puppet with a faded, much-handled finish". It is still one value, never a range.
+2. **Hair → material or construction fact.** The grain, the joints, how the limbs are attached, the material of the head: whatever the eye reads where a person's hair would be.
+3. **Wardrobe anchor → wrap or costume, still last.** The paper, cloth, string or paint that covers the body, with a colour, a material and one checkable detail.
+
+The landmark slot is unchanged and matters more: a crack, a knot or a chip with a side and a length. Progressive state (a head that burns down, a flame that is lit or not, a wrap that tears) stays out of the string and goes in the [state-change ledger](#state-change-ledger), exactly as wet hair does for a person.
+
+### Probe the bible before locking it
+
+Before the bible is locked, run one cheap probe batch per character and per location, using the identity string and the location lock as written. Read the probe for two things:
+
+- **Facts that fight the model's prior.** A posture the model keeps straightening, an open bright background it keeps populating, a mark it keeps moving or dropping. Do not spend retries rewording these. Move the fact out of the invariant clause into per-shot staging (blocking, framing) or into the composition (darkness, a wall, a crop that removes the space the model fills).
+- **Marks on the far side.** Check every identity landmark against the scene's 180° line and the character's usual screen side. A mark on the side of the body that faces away from camera in most shots is invisible to the reviewer, and so proves nothing. Move it to the side that faces camera, and say so in the character record.
+
+Fix the string before it enters a single production prompt. After that it propagates by copy.
+
 ## Character schema
 
 Filled, not a skeleton. Every field below carries a real value so you can see what "specific enough" looks like.
