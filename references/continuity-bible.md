@@ -120,13 +120,13 @@ The landmark slot is unchanged and matters more: a crack, a knot or a chip with 
 
 **Real-object anchors.** An object character must behave like the real object it is made of. Write one line per
 behaviour the film shows: how it lights, burns, breaks, bends or wears. Paste it into every prompt where that
-behaviour is on screen, and list it in the bible so the Review Board can check against it. Two examples:
+behaviour is on screen, and list it in the bible so the user can check against it. Two examples:
 - a struck match: "the whole rounded crown of the sulfur head is burning; the fire wraps the crown like a cap and
   rises in a soft rounded tongue", with "wick, candle" in the negative tail only. A "no wick" inside the anchor
   summons the wick; see the keyframe template;
 - a clay figure: "the clay dents and smears; it never stretches like rubber".
 
-**Framing that crops the body.** The string is pasted verbatim, but a tight shot can exclude the parts it describes. In an ECU of the head, a pasted chest mark or wardrobe anchor makes the model widen the frame, or light the body, to show it. For a crop like that, paste the head part of the string verbatim, and add "the body is below the frame". Paste the whole string again as soon as the body is back in frame. Mark the partial paste in the prompt log, so R2 knows which marks it can check.
+**Framing that crops the body.** The string is pasted verbatim, but a tight shot can exclude the parts it describes. In an ECU of the head, a pasted chest mark or wardrobe anchor makes the model widen the frame, or light the body, to show it. For a crop like that, paste the head part of the string verbatim, and add "the body is below the frame". Paste the whole string again as soon as the body is back in frame. Mark the partial paste in the prompt log, so the user knows which marks to check.
 
 The same holds for **angle**. A mark on the front of the body, such as "a knot at the centre of the chest", pulls the
 torso square to the camera in a profile shot, so the body faces us while the head turns 90°. Paste only the marks
@@ -141,7 +141,7 @@ it sits.
 Before the bible is locked, run one cheap probe batch per character and per location, using the identity string and the location lock as written. Read the probe for two things:
 
 - **Facts that fight the model's prior.** A posture the model keeps straightening, an open bright background it keeps populating, a mark it keeps moving or dropping. Do not spend retries rewording these. Move the fact out of the invariant clause into per-shot staging (blocking, framing) or into the composition (darkness, a wall, a crop that removes the space the model fills).
-- **Marks on the far side.** Check every identity landmark against the scene's 180° line and the character's usual screen side. A mark on the side of the body that faces away from camera in most shots is invisible to the reviewer, and so proves nothing. Move it to the side that faces camera, and say so in the character record.
+- **Marks on the far side.** Check every identity landmark against the scene's 180° line and the character's usual screen side. A mark on the side of the body that faces away from camera in most shots is invisible on screen, and so proves nothing. Move it to the side that faces camera, and say so in the character record.
 
 - **Pose travels with the reference.** An attached reference image carries the character's pose as strongly as
   their identity. When the sheet draws a stoop or a hung head, text asking for "neck upright" loses every time. Draw

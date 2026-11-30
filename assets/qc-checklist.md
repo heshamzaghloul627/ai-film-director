@@ -34,14 +34,8 @@ Score each 0–5, then `weighted = Σ (score ÷ 5 × weight)`.
 
 ## Gate 2 — POST-GENERATION, per clip
 
-Gates 2 and 3 are scored by the four-reviewer
-[Generation Review Board](../references/generation-review-board.md), not by the person who wrote the prompt.
-- R1 vision-logic: G2, G3, G5.
-- R2 consistency: G1, G6, Q1, Q4.
-- R3 scene-angle: G4, Q1, Q3.
-- R4 sound: Q5.
-
-The board's evidence pack replaces the "watch four times" pass below when the reviewer is an agent.
+Gates 2 and 3 are the user's review: the user watches the clip and decides. The rows below are what
+to look for; a contact sheet from `scripts/review_prep.py` helps with the slow passes.
 
 Watch each clip four times: once at speed for the whole, once at 0.25× for hands and face, once
 with the sound off, once with the sound only. The last two are not padding — picture errors hide

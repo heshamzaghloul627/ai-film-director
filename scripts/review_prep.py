@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the evidence pack the Generation Review Board judges (see references/generation-review-board.md).
+"""Build contact sheets and measurements that help the user review a take, a cut or a still.
 
-Reviewers cannot watch video or hear audio, so this script turns a take or a cut into evidence:
+This script turns a take or a cut into evidence the user (or the director) can scan at a glance:
 contact sheets with a time index, first/last frames, per-frame motion and scene-change scores,
 waveform and spectrogram images, loudness, silences, audio onsets, and an audio-vs-picture sync map.
 

@@ -104,7 +104,7 @@ references/
   competition-rubric.md       jury pillars, known rule sets, red flags
   cinematic-language.md  blocking-and-staging.md  lighting-and-color.md  continuity-bible.md
   editing-and-assembly.md  color-grading-and-finishing.md  sound-and-dialogue.md
-  suno-scoring.md  generation-review-board.md  genre-playbooks.md
+  suno-scoring.md  genre-playbooks.md
   product-and-macro.md
   production-workflow.md  prompt-lexicon.md  failure-modes.md
   ai-video-tool-adapters.md  image-model-adapters.md
@@ -113,7 +113,7 @@ assets/                       templates: film brief, production log, beat sheet,
                               shot plan, keyframe/video prompts, sound plan, edit timeline, QC
 scripts/analyze_film.py       reference-film measurement
 scripts/grade.py              shot matching, look LUTs, deflicker/deband/grain, master render
-scripts/review_prep.py        evidence packs for the 4-reviewer Generation Review Board (frames, pairs, audio, sync)
+scripts/review_prep.py        contact sheets for the user's review (frames, pairs, audio, sync)
 ```
 
 ## Credits and license

@@ -95,7 +95,7 @@ independent sections. Read the index, read the one section, stop.
 | "It failed / looks like a slideshow / face changed" | J | `references/failure-modes.md` — for a single named symptom read only its symptom-to-code index and that one code, then stop |
 | "…and give me a fixed prompt" | J→F | add `assets/video-prompt-template.md` and the matching tool adapter |
 | "Score this / gate this batch / how do I report a failure" | J | `assets/qc-checklist.md` |
-| A generation just came back / "review this take, cut, cue, master, keyframe or sheet" / sync check after montage | J | `references/generation-review-board.md`, `assets/review-report-template.md`, `scripts/review_prep.py` (`still` · `clip` · `pair` · `sync`) |
+| A generation just came back / "show me this take, cut, cue, master, keyframe or sheet" | J | `assets/qc-checklist.md`; optionally `scripts/review_prep.py` (`still` · `clip` · `pair` · `sync`) for contact sheets the user reviews |
 | "Score my cut like a jury" / "is it ready to submit?" | L | `references/competition-rubric.md`, `references/winning-patterns.md` |
 | "Direct this" / "everything I need" / full production pass | A–J | run the pipeline in order, loading per step |
 | A whole film for a competition | K→L | run the Film workflow (Phases 1–8) below |
@@ -253,17 +253,15 @@ These govern whole films. Hard rules 1–11 govern every shot inside them.
 - **C11 Eligibility is a gate.** Read the rules first; keep the production log from shot one.
 - **C12 Gate the phases.** For a competition film, finish one phase, present it, and wait for the
   user's approval. Be decisive: one recommendation with reasons, not a menu.
-- **C13 Every generation faces the Review Board.**
-  - **What:** each image, take, extend, music cue, cut and master goes through four independent reviewers:
-    - R1 vision-logic;
-    - R2 consistency (look and voice);
-    - R3 scene-angle / spatial continuity;
-    - R4 sound and sync.
-  - **When:** before it is selected or used.
-  - **How:** build the evidence pack with `scripts/review_prep.py`, then follow
-    `references/generation-review-board.md`.
-  - **Gate:** no verdict file, no selection.
-  - **Blockers** are never traded against the schedule.
+- **C13 The user reviews every generation.**
+  - **What:** each image, take, extend, music cue, cut and master is shown to the user before it is
+    selected or used. Show the file itself; add a contact sheet from `scripts/review_prep.py` when
+    it helps the user see the frames.
+  - **Gate:** the user's decision (select, fix in the edit, regenerate) is the verdict. Note it in
+    the production log.
+  - **The director's own check** before showing: the story beat reads, cause comes before effect on
+    screen, and the face shows the emotion the beat asks for. Say what you see in one or two lines;
+    never select on the user's behalf.
 - **C14 Never skip a step.**
   - Run the phases, the pipeline steps and the gates in the order of the
     [Pipeline registry](#pipeline-registry--every-tool-has-a-place-and-a-gate).
@@ -280,10 +278,10 @@ Deliverables live in the user's project under `production/` (create if missing).
 | 2 Structure | `production/02-beats.md`: timecoded beats (A ≈ 40/40/20, B ≈ 17/53/30), planted mystery, escalations or reveals, pattern to repeat and break, midpoint low, ticking clock, chosen turn, final image, title meaning | 3 | `assets/beat-sheet-template.md` |
 | 3 Director's book & bible | `production/director-book.md` + continuity bible: look/stylisation, colour script per act, invariant clauses, music strategy, signature sound, optional lens. **Probe the bible before locking it**: one cheap batch per character and location; check that every identity mark faces the camera under the scene's 180° line; a fact that fights the model's prior moves into per-shot staging or the composition (`references/continuity-bible.md`) | 4, 5, G | `assets/director-book-template.md`, `references/continuity-bible.md` |
 | 4 Blocking & shot list | `production/shot-plan.md`: blocking, coverage, risk, runtime and ASL per act checked, longest shot on the pivot, screen direction consistent | 6, 7 | `references/blocking-and-staging.md`, `assets/shot-plan-template.md` |
-| 5 Keyframes & prompts | `production/prompts.md`: keyframe pack, adapter choice, motion prompts (S1–S4), dialogue lines + voice + lip-sync plan; start `production/log.md` from `assets/production-log-template.md`; every keyframe passes Gate 1, then the Review Board (R1, R2, + R3 when the scene has another frame) | 8, 9, 10, 13 | keyframe/video templates, adapters, `references/generation-review-board.md` |
-| 6 Generation supervision | Per take: **Review Board (C13)**: `review_prep.py clip` (+ `pair` with each neighbour), four independent reviewers, `production/reviews/<shot>_<take>/VERDICT.md` → SELECT / SELECT-WITH-EDIT-FIX / REGENERATE (failure code + one change) / REDESIGN; three-strike rule; log every take | 13 | `references/generation-review-board.md`, `assets/review-report-template.md`, `assets/qc-checklist.md`, `references/failure-modes.md` |
-| 7 Sound, edit & grade | `production/sound-plan.md`, `production/edit-timeline.md`, `production/music-prompts.md` (Suno cues + share budget); measure a rough cut with `scripts/analyze_film.py`; after picture lock, match, grade and master with `scripts/grade.py` per the book's grade plan. **Review Board on:**<br>• every Suno cue (R4 + the user's listening approval);<br>• the rough cut, with `review_prep.py sync` (all four);<br>• the locked cut after the mix (R2, R3, R4 sync);<br>• the graded master (R2, R3, R4) | 11, 12, 13 | sound/edit templates, `references/suno-scoring.md`, `references/color-grading-and-finishing.md`, `references/generation-review-board.md`, `references/winning-patterns.md` §3–4 |
-| 8 Jury review (L) | Score all pillars 1–10, prioritised fixes, red-flag check, eligibility check; repeat until every pillar ≥ 8 (winner target: ≥ 9 on story and AI integration). Entry condition: every shot in the cut has a SELECT verdict | — | `references/competition-rubric.md` |
+| 5 Keyframes & prompts | `production/prompts.md`: keyframe pack, adapter choice, motion prompts (S1–S4), dialogue lines + voice + lip-sync plan; start `production/log.md` from `assets/production-log-template.md`; every keyframe passes Gate 1, then the user's review (C13) | 8, 9, 10, 13 | keyframe/video templates, adapters |
+| 6 Generation supervision | Per take: show it to the user (C13) → select / fix in the edit / regenerate (failure code + one change) / re-plan; three-strike rule; log every take and the user's decision | 13 | `assets/qc-checklist.md`, `references/failure-modes.md` |
+| 7 Sound, edit & grade | `production/sound-plan.md`, `production/edit-timeline.md`, `production/music-prompts.md` (Suno cues + share budget); measure a rough cut with `scripts/analyze_film.py`; after picture lock, match, grade and master with `scripts/grade.py` per the book's grade plan. The user reviews every Suno cue (listening), the rough cut, the locked cut after the mix, and the graded master | 11, 12, 13 | sound/edit templates, `references/suno-scoring.md`, `references/color-grading-and-finishing.md`, `references/winning-patterns.md` §3–4 |
+| 8 Jury review (L) | Score all pillars 1–10, prioritised fixes, red-flag check, eligibility check; repeat until every pillar ≥ 8 (winner target: ≥ 9 on story and AI integration). Entry condition: the user has approved every shot in the cut | — | `references/competition-rubric.md` |
 
 ### Pipeline registry — every tool has a place and a gate
 
@@ -300,14 +298,14 @@ new one is added (montage, grading, sound, upscaling…), register it in the sam
 | 2 | 2 | Beats | `assets/beat-sheet-template.md` | User approval |
 | 3 | 3 | Director's book, bible, colour script, grade plan, music strategy | `assets/director-book-template.md`, `references/continuity-bible.md`, `references/lighting-and-color.md` | User approval |
 | 4 | 4 | Blocking, shot plan, runtime/ASL | `assets/shot-plan-template.md`, `references/blocking-and-staging.md` | User approval |
-| 4b | 3 | Reference stills **only** (character sheets, state refs, location refs) when the video host has no image model: **Google Flow (Nano Banana Pro / Nano Banana)** on the user's own Google account, by the method "approved still + one change via edit". Never in the film; never used as a first or last frame on pixelpilot (its pixels would enter the film, distort the 70% Seedance share and import another tool's terms) — on pixelpilot it is attached as a **reference image** only. Log each file in `production/refs/PROVENANCE.md` and `production/log.md` | `references/image-model-adapters.md` (NanoBanana / Gemini-image class) | **R1 + R2** → user approval → logged in PROVENANCE.md + log.md |
-| 5 | 5 | Keyframes, sheets, plates: Seedance via pixelpilot.media (organiser's studio). pixelpilot has no image model, so a still is a frame taken from a short reference-to-video clip; that route needs user approval | `assets/keyframe-prompt-template.md`, `references/image-model-adapters.md`, `scripts/review_prep.py still` | Gate 1 → **Review Board** → user approval of hero frames |
+| 4b | 3 | Reference stills **only** (character sheets, state refs, location refs) when the video host has no image model: **Google Flow (Nano Banana Pro / Nano Banana)** on the user's own Google account, by the method "approved still + one change via edit". Never in the film; never used as a first or last frame on pixelpilot (its pixels would enter the film, distort the 70% Seedance share and import another tool's terms) — on pixelpilot it is attached as a **reference image** only. Log each file in `production/refs/PROVENANCE.md` and `production/log.md` | `references/image-model-adapters.md` (NanoBanana / Gemini-image class) | **User review** → logged in PROVENANCE.md + log.md |
+| 5 | 5 | Keyframes, sheets, plates: Seedance via pixelpilot.media (organiser's studio). pixelpilot has no image model, so a still is a frame taken from a short reference-to-video clip; that route needs user approval | `assets/keyframe-prompt-template.md`, `references/image-model-adapters.md` | Gate 1 → **user review** |
 | 6 | 5 | Motion prompts | `assets/video-prompt-template.md`, `references/ai-video-tool-adapters.md` | Gate 1 |
-| 7 | 6 | Video takes (Seedance via pixelpilot.media, the organiser's studio) | adapters, `references/failure-modes.md`, `scripts/review_prep.py clip`/`pair` | **Review Board** per take → SELECT |
-| 8 | 7 | Music cues (official Suno MCP, user's paid Premier plan) | `references/suno-scoring.md` | **R4** + user listening approval |
-| 9 | 7 | Montage: assembly → rough cut | `assets/edit-timeline-template.md`, `references/editing-and-assembly.md`, `scripts/analyze_film.py` | **Review Board (sync pass)** + Gate 3 ≥ 85 |
-| 10 | 7 | Sound mix, picture lock | `assets/sound-plan-template.md`, `references/sound-and-dialogue.md` | **R2, R3, R4 sync** on the locked cut |
-| 11 | 7 | Upscale → grade → master | `references/color-grading-and-finishing.md`, `scripts/grade.py` | `grade.py` report + **R2, R3, R4** on the master |
+| 7 | 6 | Video takes (Seedance via pixelpilot.media, the organiser's studio) | adapters, `references/failure-modes.md` | **User review** per take |
+| 8 | 7 | Music cues (official Suno MCP, user's paid Premier plan) | `references/suno-scoring.md` | User listening approval |
+| 9 | 7 | Montage: assembly → rough cut | `assets/edit-timeline-template.md`, `references/editing-and-assembly.md`, `scripts/analyze_film.py` | **User review** of the rough cut |
+| 10 | 7 | Sound mix, picture lock | `assets/sound-plan-template.md`, `references/sound-and-dialogue.md` | **User review** of the locked cut |
+| 11 | 7 | Upscale → grade → master | `references/color-grading-and-finishing.md`, `scripts/grade.py` | `grade.py` report + **user review** of the master |
 | 12 | 8 | Jury review, eligibility, AI disclosure | `references/competition-rubric.md` | Every pillar ≥ 8; user approval to submit |
 
 ## Pipeline
@@ -554,11 +552,9 @@ Resolve handoff and delivery specs: `references/color-grading-and-finishing.md`.
 
 ### 13. QC and repair loop
 
-Every generation first goes to the **Review Board** (C13).
-- Build the pack with `scripts/review_prep.py` (`still` for keyframes, sheets and plates; `clip`, `pair`, `sync`
-  for takes and cuts).
-- Run four independent reviewers, as described in `references/generation-review-board.md`.
-- They score the rows of `assets/qc-checklist.md` and cite F-codes.
+Every generation first goes to the **user's review** (C13). Show the file, plus a contact sheet from
+`scripts/review_prep.py` (`still` for keyframes, sheets and plates; `clip`, `pair`, `sync` for takes and cuts)
+when it helps. `assets/qc-checklist.md` lists what to look for.
 
 When something fails, diagnose
 in this order — each bucket with the codes it usually resolves to:

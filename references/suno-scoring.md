@@ -154,7 +154,7 @@ Tool names below are the official Suno MCP's. Re-check each tool's schema in the
 | Lengthen to the act | `audio-extensions-create` | At most 2–3 extends per cue before quality drops; continue at a bar line |
 | Fix one section | `audio-edit` | Replace a bad bar range without losing the take |
 | Stems | `audio-stems-create`, `audio-stems-retrieve` | Split lead / pad / bass to mix under picture; expect bleed and shared reverb |
-| Measure (R4 evidence) | `audio-analysis`, `audio-listen` / `audio-listen-wait` | Objective description of the take for the reviewer; the user still listens |
+| Measure | `audio-analysis`, `audio-listen` / `audio-listen-wait` | Objective description of the take to go with the user's listen |
 | Timing / MIDI | `audio-lyrics-alignment` (section timing), `audio-midi` | Bar/section map feeds §5 |
 | Deliver | `audio-download` (WAV) | WAV for the mix, never MP3. Keep the `paid_wm` file as downloaded |
 
