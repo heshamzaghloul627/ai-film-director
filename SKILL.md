@@ -76,7 +76,7 @@ independent sections. Read the index, read the one section, stop.
 
 | The user asks for | Mode | Load |
 |---|---|---|
-| "Here is my story" / "help me win X" / a competition entry | K | `assets/film-brief-template.md`, `references/winning-patterns.md`, `references/competition-rubric.md` |
+| "Here is my story" / "help me win X" / a competition entry | 0→K | **Phase 0 first:** `assets/author-decisions-template.md`; then `assets/film-brief-template.md`, `references/winning-patterns.md`, `references/competition-rubric.md` |
 | Competition rules, eligibility, AI share, tool requirements | K | `references/competition-rubric.md`, `references/winning-patterns.md` §8, `assets/production-log-template.md` |
 | "What made X win?" / analyse a reference film | — | `scripts/analyze_film.py`, then the benchmark files as the model of the write-up |
 | "What is this scene really about?" / interpretation | A | — |
@@ -98,7 +98,7 @@ independent sections. Read the index, read the one section, stop.
 | A generation just came back / "show me this take, cut, cue, master, keyframe or sheet" | J | `assets/qc-checklist.md`; optionally `scripts/review_prep.py` (`still` · `clip` · `pair` · `sync`) for contact sheets the user reviews |
 | "Score my cut like a jury" / "is it ready to submit?" | L | `references/competition-rubric.md`, `references/winning-patterns.md` |
 | "Direct this" / "everything I need" / full production pass | A–J | run the pipeline in order, loading per step |
-| A whole film for a competition | K→L | run the Film workflow (Phases 1–8) below |
+| A whole film for a competition | 0→K→L | run the Film workflow (Phases 0–8) below, starting with the author's decisions |
 | "In the style of \<director\>" | any | `references/director_styles/NN_<slug>.md` (exactly one) |
 | "Which lens should I use?" / "how do X and Y differ?" | any | `references/director_styles/example_comparisons.md` — the picker table and the difference matrix |
 | Names a specific model or platform | any | `references/ai-video-tool-adapters.md` or `references/image-model-adapters.md` — read the control-surface matrix and that one family block, then stop |
@@ -182,6 +182,10 @@ output:
 
 This block is a checklist for you. Never print it back to the user.
 
+**A whole film is the exception to "proceed on assumptions".** For a film, the look, every character
+and every location are the author's decisions, taken in Phase 0 from images. Do not assume them and
+do not default them; the defaults below then cover only what Phase 0 leaves open.
+
 Defaults when unspecified:
 
 - **Output language** — match the user's. **Generation prompt language** — English by default.
@@ -251,8 +255,13 @@ These govern whole films. Hard rules 1–11 govern every shot inside them.
 - **C10 Meaning beyond the plot.** Carry a human value and end with a turn toward hope or
   understanding — never just a fade out.
 - **C11 Eligibility is a gate.** Read the rules first; keep the production log from shot one.
-- **C12 Gate the phases.** For a competition film, finish one phase, present it, and wait for the
-  user's approval. Be decisive: one recommendation with reasons, not a menu.
+- **C12 The author decides; gate the phases.**
+  - Never work ahead on your own. Finish one phase, present it, and wait for the author's approval.
+  - The film's look, every character (each age, each expression) and every location are decided by
+    the author in Phase 0, **from images, not from text descriptions**.
+  - Recommend one option with a reason, but never choose on the author's behalf, and never draft
+    beats, a director's book, shots or prompts on a decision the author has not made.
+  - A decision changed later goes back to the Phase 0 board and is recorded there.
 - **C13 The user reviews every generation.**
   - **What:** each image, take, extend, music cue, cut and master is shown to the user before it is
     selected or used. Show the file itself; add a contact sheet from `scripts/review_prep.py` when
@@ -268,12 +277,53 @@ These govern whole films. Hard rules 1–11 govern every shot inside them.
   - A step can be marked `n/a` only with a written reason in the phase deliverable.
   - Shortcuts need the user's explicit approval.
 
-## Film workflow — Phases 1–8 (competition films)
+## Film workflow — Phases 0–8 (competition films)
 
 Deliverables live in the user's project under `production/` (create if missing).
 
+### Phase 0 — the author's decisions (always first)
+
+The author decides; the director proposes. Nothing is drafted until this board is approved. Run the
+steps in order, **one step per turn**, and wait for the answer each time.
+
+1. **Read the story and hand back the lists.** One screen, no images yet:
+   - the story as you understood it, in two or three lines;
+   - every character, with every age or stage the story shows;
+   - every location, with every state the story needs (day and night, before and after);
+   - the emotions each character goes through, in story order.
+
+   The author adds, removes or merges entries, then confirms the lists.
+2. **Film style, as images.** Pick three to five looks that fit this story from your own reading of
+   it (for example 3D animation, stop-motion or claymation, photoreal live action, 2D hand-drawn,
+   painterly, anime). Render **the same test moment** from the story in each look, so that style is
+   the only difference. Give each image a short label and one line on what the look costs in
+   generation (consistency, faces, hands). The author picks one, or asks for another round.
+3. **Characters, as images, in the approved style.** One character per turn:
+   - two to four design options; the author picks one;
+   - then one image per age or stage of that character;
+   - then the expression sheet: one image for each emotion the story needs from that character.
+
+   The author approves the design, every age and every expression separately.
+4. **Locations, as images, in the approved style.** Two or three options per location, then one
+   image per state the story needs. The author approves each.
+5. **Record the board.** Write every decision in `production/00-decisions.md` (from
+   `assets/author-decisions-template.md`): the options shown, the file chosen, the date. Approved
+   images go to `production/refs/` and become the references of the continuity bible in Phase 3.
+6. **High-level scenes.** Only now draft the story: one line per scene (where, who, what changes,
+   the emotion). The author confirms the scene list before any beat sheet is written.
+
+Rules of the board:
+
+- **Images, not text.** A look, a face or a place is never offered as a description alone. If no
+  image tool is available, say so and ask how to proceed; do not fall back to text options.
+- **Cost.** Images cost credits. Give an estimate before each batch, get the author's OK, and start
+  at the cheapest size that still shows the difference.
+- **No silent picks.** An option the author did not choose is not used, even when it looks better
+  to you. Say which one you recommend and why, then wait.
+
 | Phase | Deliverable | Runs pipeline steps | Load |
 |---|---|---|---|
+| 0 Author's decisions | `production/00-decisions.md` + approved images in `production/refs/`: film style, every character (design, ages, expressions), every location (states), confirmed high-level scene list | — | `assets/author-decisions-template.md`, `references/image-model-adapters.md` |
 | 1 Story intake & diagnosis (K) | `production/01-brief.md` from `assets/film-brief-template.md`: competition rules, logline + twist, theme, model A/B/blend, strengths, gaps, AI feasibility flags, top 3 fixes, rubric pre-score | 1, 2 | `references/winning-patterns.md` §1, `references/competition-rubric.md` |
 | 2 Structure | `production/02-beats.md`: timecoded beats (A ≈ 40/40/20, B ≈ 17/53/30), planted mystery, escalations or reveals, pattern to repeat and break, midpoint low, ticking clock, chosen turn, final image, title meaning | 3 | `assets/beat-sheet-template.md` |
 | 3 Director's book & bible | `production/director-book.md` + continuity bible: look/stylisation, colour script per act, invariant clauses, music strategy, signature sound, optional lens. **Probe the bible before locking it**: one cheap batch per character and location; check that every identity mark faces the camera under the scene's 180° line; a fact that fights the model's prior moves into per-shot staging or the composition (`references/continuity-bible.md`) | 4, 5, G | `assets/director-book-template.md`, `references/continuity-bible.md` |
@@ -294,6 +344,7 @@ new one is added (montage, grading, sound, upscaling…), register it in the sam
 
 | Order | Phase.step | Work | Tool / skill file | Gate before moving on |
 |---|---|---|---|---|
+| 0 | 0 | Author's decisions as images: film style, characters (designs, ages, expressions), locations (states), high-level scenes | `assets/author-decisions-template.md`, `references/image-model-adapters.md`; images from the project's still-image tool (row 4b when the video host has no image model) | **Author's choice on every item**, recorded in `production/00-decisions.md` (C12) |
 | 1 | 1 | Brief, rules, diagnosis | `assets/film-brief-template.md`, `references/competition-rubric.md` | User approval (C12) |
 | 2 | 2 | Beats | `assets/beat-sheet-template.md` | User approval |
 | 3 | 3 | Director's book, bible, colour script, grade plan, music strategy | `assets/director-book-template.md`, `references/continuity-bible.md`, `references/lighting-and-color.md` | User approval |
@@ -744,6 +795,8 @@ the category "modern objects," which a model cannot resolve. The bad version nam
 - Is the output proportional to what was asked?
 - For a competition film: does it satisfy the rules and C1–C14, and would it score ≥ 8 on every
   rubric pillar?
+- For a whole film: is every look, character, age, expression and location in this answer one the
+  author chose from an image in Phase 0? If not, stop and put it on the board.
 
 ## Voice
 

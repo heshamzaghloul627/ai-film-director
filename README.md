@@ -109,7 +109,7 @@ references/
   production-workflow.md  prompt-lexicon.md  failure-modes.md
   ai-video-tool-adapters.md  image-model-adapters.md
   director_styles/            20 optional director lenses + comparisons
-assets/                       templates: film brief, production log, beat sheet, director's book,
+assets/                       templates: author decisions, film brief, production log, beat sheet, director's book,
                               shot plan, keyframe/video prompts, sound plan, edit timeline, QC
 scripts/analyze_film.py       reference-film measurement
 scripts/grade.py              shot matching, look LUTs, deflicker/deband/grain, master render
